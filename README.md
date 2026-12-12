@@ -1,76 +1,29 @@
 # 📜 Text as Data Module
 
 <!-- EDIT with your badge link -->
-[![Notebook check](https://github.com/espm-157/text-template/actions/workflows/main.yml/badge.svg)](https://github.com/espm-157/text-template/actions/workflows/main.yml)
+[![Notebook check](https://github.com/nureas-blip/Module-3.-Text-as-data/actions/workflows/main.yml/badge.svg)](https://github.com/nureas-blip/Module-3.-Text-as-data/actions/workflows/main.yml)
 
 ## Team Members
 
-🦸
-🦹
+🦸 Channureas Tan
 
-## 🎓 Learning Objectives
+## What I found
 
-📜 Treating text as data: from documents to paragraphs to tables  
-🔤 Regular expressions, and why a pattern that runs can still be wrong  
-🏷️ Classifiers that return probabilities, and checking them against your own labels  
-🧭 Embeddings and search by meaning, in DuckDB  
-💬 Retrieval-augmented generation, with every claim traced to a source  
-🧱 Structured extraction with schemas  
-🔍 Judging when a model is wrong, and which tool to reach for  
-🦉 Become familiar with how climate change enters U.S. endangered species law  
+I read 343 Fish and Wildlife Service listing rules published since 1995 and asked whether the agency names climate change as a threat to the species it lists. Of the 340 rules with text, 56% mention climate change, but only 47% contain a passage that the Laya decision model scores as the agency finding it a threat (37% at a stricter cutoff), because many mentions are commenters' claims or background. Before about 2007 almost no listing rule finds climate change a threat; since about 2010 most do. Compared with Delach et al. (2019), the two sources mostly disagree when their latest document for a species was written years after its listing rule.
 
-## 📖 Content Overview
+## Contents
 
-[💻 Assignment template](esa.ipynb)  
-[💯 Assignment rubric](rubric.md)  
+- [esa.ipynb](esa.ipynb): the full analysis
+- `prompts/`: my exported conversations with Kilo Code
+- `laya_scores.csv`: saved Laya scores for every climate paragraph
+- `label_sample.md`: the passages I hand-labeled
+- [rubric.md](rubric.md): assignment rubric
 
-When the U.S. government lists a species under the Endangered Species Act, it publishes its
-reasoning in the Federal Register. [Delach et al. (2019)](https://doi.org/10.1038/s41558-019-0620-8)
-read the official documents for all 459 endangered animals by hand and found climate change named
-as a threat for 64% of them, but management actions planned for only 18%.
+## Tools and disclosure
 
-In this module we read thirty years of final listing rules with code and ask whether, and how often,
-the government says climate change is a reason a species needs protection. We then compare our
-answer with Delach et al.'s published per-species data.
-
-The notebook gives the background, the data, and working connections to a language model, an
-embedding model, and a decision model. It does not give step-by-step instructions. Deciding what the
-question means in practice, guiding your coding agent, and judging when its tools are wrong is the
-work of this module.
-
-## What to hand in
-
-- `esa.ipynb`, run from top to bottom.
-- `prompts/`: your conversations with your coding agent, exported as files.
-- An updated README.
+Python with pandas, requests, plotnine and the Federal Register API; the Laya decision model; Kilo Code with deepseek-v4-flash in code mode, which wrote much of the code under my direction, which helped plan the analysis, check results, and draft parts of the written text, marked in the notebook where used. The hand labels are my own.
 
 ## Data sources
 
-- Federal Register API (no key needed) — <https://www.federalregister.gov/developers/documentation/api/v1>
+- Federal Register API — <https://www.federalregister.gov/developers/documentation/api/v1>
 - Delach et al. 2019 data — <https://doi.org/10.17605/OSF.IO/R9UCA>
-
-## Models
-
-- `deepseek-v4-flash` (language model) and `qwen3-embedding` (embeddings), served by the
-  [National Research Platform](https://nrp.ai/documentation/userdocs/ai/llm-managed/)
-- [Laya](https://huggingface.co/convaiinnovations/laya), an open-weights decision model,
-  hosted for this course at <https://laya.carlboettiger.info>
-
-The notebook reads your `NRP_TOKEN` and `LAYA_API_KEY` from the environment. Never put
-these in the notebook or commit them.
-
-## Setup
-
-Environment setup, GitHub authentication, and language model configuration are covered on
-the [course website](https://espm-157.carlboettiger.info/).
-
-The first cell of `esa.ipynb` installs the packages listed in `requirements.txt`, which are not
-all in the DataHub image. Run it each time you start a new server. The
-[course website](https://espm-157.carlboettiger.info/python-packages) explains how it works.
-
-GitHub Actions runs a lightweight check on every push (the notebook is valid, every code cell
-parses, and no credentials are committed). It does not run the notebook or call any model.
-
-## Links
-
-[🌐 Course Website](https://espm-157.carlboettiger.info/)
